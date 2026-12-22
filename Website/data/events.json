@@ -1,0 +1,18 @@
+[
+    {
+        "draft": true,
+        "title": "sample upcoming event",
+        "date": "2030-01-15",
+        "time": "7pm",
+        "place": "venue, city",
+        "link": ""
+    },
+    {
+        "draft": true,
+        "title": "sample past event",
+        "date": "2020-06-20",
+        "time": "",
+        "place": "venue, city",
+        "link": ""
+    }
+]

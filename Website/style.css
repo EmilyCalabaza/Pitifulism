@@ -3,7 +3,8 @@
    - Warm, light palette: cream background, ink text, mustard
      accent for the quote marks, sage as a secondary.
    - Alkatra font for quote (rounded, matches the handwrittenness).
-   - Logo is a static, always-on element in the header 
+   - Logo is always on, top right. Clicking it opens the menu.
+   - Menu colors, width and speed are the --menu values below.
    We can change root hex values and the whole page will match.
    ============================================================ */
 
@@ -14,6 +15,14 @@
     --accent: #c98a2b;
     --accent-quiet: #7c9473;
     --frame-shadow: rgba(46, 42, 38, 0.20);
+    --photo-shadow: 0 6px 14px rgba(46, 42, 38, 0.14);
+
+    /* menu */
+    --menu-bg: var(--accent-quiet);
+    --menu-text: var(--ink);
+    --menu-quotes: var(--bg);
+    --menu-width: 300px;      /* how far the page gets pushed on desktop */
+    --menu-speed: 0.5s;
 }
 
 * {
@@ -30,18 +39,35 @@ body {
     background: var(--bg);
     color: var(--ink);
     font-family: "Open Sans", sans-serif;
-    overflow: hidden;
+    line-height: 1.6;
 }
 
-/* header: static logo, top right */
+a {
+    color: inherit;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* header: logo, top right. it's the button that opens the menu */
 .site-header {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
     width: 100%;
-    height: 12vh;
-    min-height: 72px;
-    pointer-events: none; /* clicks pass through everywhere except the logo itself */
+    pointer-events: none; /* clicks pass through everywhere except the logo and menu */
     z-index: 10;
 }
 
@@ -49,35 +75,132 @@ body {
     position: absolute;
     top: 3vh;
     right: 3vw;
+    z-index: 2; /* stays above the menu so it can close it */
+    padding: 0.25rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
     pointer-events: auto;
+    transition: transform var(--menu-speed) ease;
 }
 
 .site-header .logo img {
     display: block;
-    width: 9vh;
-    min-width: 56px;
+    width: 7.5vh;
+    min-width: 48px;
     height: auto;
-    filter: drop-shadow(0 2px 6px var(--frame-shadow));
+    filter: drop-shadow(0 1px 3px var(--frame-shadow));
+}
+
+.site-header .logo:hover {
+    transform: rotate(-6deg);
+}
+
+.menu-open .site-header .logo {
+    transform: rotate(-12deg);
+}
+
+/*  menu ----------
+   desktop: slides in from the right and pushes the page over
+   phones: covers the whole screen (see small screens at the bottom)
+   menu.js adds .menu-open to the body when it's open */
+body {
+    transition: padding-right var(--menu-speed) ease;
+}
+
+body.menu-open {
+    padding-right: var(--menu-width);
+}
+
+.menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--menu-width);
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    gap: 0.75rem;
+    padding: 14vh 2rem 6vh 2.5rem;
+    overflow-y: auto;
+    color: var(--menu-text);
+    pointer-events: auto;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform var(--menu-speed) ease, visibility var(--menu-speed);
+}
+
+.menu-open .menu {
+    visibility: visible;
+    transform: none;
+}
+
+/* menu background: the wobbly left edge is meant to feel like the logo's outline.
+   for a straight edge, delete the two mask lines */
+.menu {
+    background: var(--menu-bg);
+    -webkit-mask: url("img/menu-edge.svg") 0 0 / 100% 100% no-repeat;
+    mask: url("img/menu-edge.svg") 0 0 / 100% 100% no-repeat;
+}
+
+/* menu links */
+.menu a {
+    align-self: flex-start;
+    font-family: "Alkatra", cursive;
+    font-size: 2.6rem;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: transform 0.25s ease;
+}
+
+/* each link sits a little crooked */
+.menu a:nth-child(odd)  { transform: rotate(-3deg); }
+.menu a:nth-child(even) { transform: rotate(2deg) translateX(0.75rem); }
+
+.menu a:hover {
+    transform: rotate(0deg) translateX(0.5rem) scale(1.06);
+}
+
+.menu a:focus-visible {
+    outline-color: var(--menu-text);
+}
+
+/* quote marks around the page you're on, and whatever you hover */
+.menu a::before,
+.menu a::after {
+    color: var(--menu-quotes);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.menu a::before { content: "\201C"; }
+.menu a::after  { content: "\201D"; }
+
+.menu a[aria-current]::before,
+.menu a[aria-current]::after,
+.menu a:hover::before,
+.menu a:hover::after {
+    opacity: 1;
 }
 
 /*  stage: centering  */
 .stage {
-    height: 100dvh;
-    width: 100vw;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 12vh 6vw 6vh;
 }
 
-/* the pairing (image + quote) fades in together once main.js
+/* the pairing (image + quote) fades in together once home.js
    adds the .is-visible class after the image has loaded */
 .pairing {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2.5rem;
-    max-width: 100%;
+    width: 100%;
     opacity: 0;
     transform: translateY(12px);
     transition: opacity 1.4s ease, transform 1.4s ease;
@@ -96,9 +219,13 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    max-width: min(70vw, 900px);
     max-height: 58vh;
 }
+
+/* home.js adds one of these based on the photo's shape */
+.frame.portrait { max-width: min(100%, 45vw, 520px); }
+.frame.square   { max-width: min(100%, 70vw, 900px); }
+.frame.wide     { max-width: min(100%, 85vw, 1100px); }
 
 .frame img {
     display: block;
@@ -108,11 +235,11 @@ body {
     height: auto;
     object-fit: contain;
     border-radius: 4px;
-    box-shadow: 0 18px 25px var(--frame-shadow);
+    box-shadow: var(--photo-shadow);
 }
 
 /*  quote ----------
-   main.js adds one of these length classes based on character
+   home.js adds one of these length classes based on character
    count, so a one-liner and a long quote both read well */
 .quote {
     text-align: center;
@@ -154,19 +281,301 @@ body {
         transition: opacity 0.4s ease;
         transform: none;
     }
+    body,
+    .menu,
+    .menu a,
+    .site-header .logo {
+        transition: none;
+    }
+}
+
+/*  inner pages (shop, videos, events, contact) ---------- */
+.page {
+    max-width: 1200px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: max(18vh, 140px) 6vw 12vh;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+    font-family: "Alkatra", cursive;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.page p {
+    color: var(--ink-soft);
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: var(--photo-shadow);
+}
+
+.page .message {
+    padding-top: 12vh;
+    text-align: center;
+    font-family: "Alkatra", cursive;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+/*  shop  */
+.cart-link {
+    display: block;
+    margin: 0 0 2rem auto;
+}
+
+.cart-link[hidden] {
+    display: none;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 4rem 3rem;
+}
+
+.products .message {
+    grid-column: 1 / -1;
+}
+
+.product .photo {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    margin-bottom: 1.75rem;
+}
+
+.product h2 {
+    font-size: 1.6rem;
+}
+
+.product .price {
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.options select {
+    font: inherit;
+    color: inherit;
+    padding: 0.4rem 0.6rem;
+    background: transparent;
+    border: 1px solid var(--ink-soft);
+    border-radius: 4px;
+}
+
+.buy,
+.cart-link {
+    font-family: "Alkatra", cursive;
+    font-size: 1.15rem;
+    padding: 0.55rem 1.4rem;
+    color: var(--bg);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.buy {
+    margin-top: 1.25rem;
+}
+
+.buy:hover,
+.cart-link:hover {
+    background: var(--ink-soft);
+}
+
+.buy:disabled {
+    color: var(--ink-soft);
+    background: transparent;
+    border-color: var(--ink-soft);
+    cursor: default;
+}
+
+/*  videos  */
+.videos {
+    display: grid;
+    gap: 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.player {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    background: var(--ink);
+    border: 0;
+    border-radius: 4px;
+    box-shadow: var(--photo-shadow);
+}
+
+button.player:enabled {
+    cursor: pointer;
+}
+
+.player img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player span {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    padding: 0.35rem 1.1rem;
+    font-family: "Alkatra", cursive;
+    font-size: 1.25rem;
+    color: var(--ink);
+    background: var(--bg);
+    border-radius: 4px;
+}
+
+.video h2 {
+    font-size: 1.8rem;
+}
+
+/*  events  */
+.events {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.events.past {
+    margin-top: 6rem;
+}
+
+.events h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.event {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid rgba(46, 42, 38, 0.2);
+}
+
+.event time {
+    font-family: "Alkatra", cursive;
+    font-size: 2.4rem;
+    line-height: 1.1;
+}
+
+.event time span {
+    display: block;
+    font-size: 1rem;
+    color: var(--ink-soft);
+}
+
+.event h3 {
+    font-size: 1.6rem;
+}
+
+.past .event time {
+    font-size: 1.6rem;
+    color: var(--ink-soft);
+}
+
+/*  contact (and the 404 page)  */
+.contact {
+    display: grid;
+    justify-items: center;
+    gap: 2.5rem;
+}
+
+.contact .photo {
+    width: auto;
+    max-width: 100%;
+    max-height: 55vh;
+}
+
+.contact-links {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    font-family: "Alkatra", cursive;
+    font-size: clamp(1.4rem, 2.6vw, 2.25rem);
+    overflow-wrap: anywhere;
+}
+
+.contact-links .message {
+    padding-top: 0;
+}
+
+/*  Snipcart cart + checkout, in our colors  */
+.snipcart {
+    --bgColor-default: #fffdf7;
+    --bgColor-alt: var(--bg);
+    --color-default: var(--ink);
+    --color-alt: var(--ink-soft);
+    --color-icon: var(--ink);
+    --color-link: var(--ink);
+    --color-buttonPrimary: var(--bg);
+    --bgColor-buttonPrimary: var(--ink);
+    --borderColor-buttonPrimary: var(--ink);
+    --color-buttonPrimary-hover: var(--bg);
+    --bgColor-buttonPrimary-hover: var(--ink-soft);
+    --borderColor-buttonPrimary-hover: var(--ink-soft);
+    --color-badge: var(--ink);
+    --bgColor-badge: var(--bg);
 }
 
 /*  small screens  */
 @media (max-width: 600px) {
+    /* menu: full screen, over the page */
+    body.menu-open {
+        padding-right: 0;
+        overflow: hidden;
+    }
+    .menu {
+        width: 100%;
+        align-items: center;
+        padding: 14vh 2rem 8vh;
+        -webkit-mask: none;
+        mask: none;
+    }
+    .menu a {
+        align-self: center;
+        font-size: 3.25rem;
+    }
+    /* logo scrolls away with the page here so it doesn't sit on top of photos */
+    .site-header {
+        position: absolute;
+    }
+    .menu-open .site-header {
+        position: fixed;
+    }
     .site-header .logo {
         top: 2.5vh;
         right: 4vw;
     }
     .site-header .logo img {
-        width: 11vw;
-        min-width: 44px;
+        width: 9.5vw;
+        min-width: 38px;
     }
-    .frame {
+    .frame.portrait,
+    .frame.square,
+    .frame.wide {
         max-width: 88vw;
         max-height: 50vh;
     }
@@ -175,5 +584,12 @@ body {
     }
     .quote {
         max-width: 90vw;
+    }
+    .page {
+        padding-top: 120px;
+    }
+    .event {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
     }
 }

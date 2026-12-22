@@ -1,0 +1,12 @@
+{
+  "name": "pitifulism",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve Website",
+    "photos": "node tools/photos.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

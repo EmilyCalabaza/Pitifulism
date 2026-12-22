@@ -1,0 +1,44 @@
+[
+    {
+        "id": "sample-1",
+        "draft": true,
+        "soldOut": false,
+        "name": "sample shirt",
+        "price": 30,
+        "description": "placeholder. swap me for something real.",
+        "image": "/img/photos/erik-piti-balloon-800.webp",
+        "imageAlt": "Placeholder product photo",
+        "url": "/data/products.json",
+        "customFields": [
+            {
+                "name": "Size",
+                "type": "dropdown",
+                "options": "S|M|L|XL"
+            }
+        ]
+    },
+    {
+        "id": "sample-2",
+        "draft": true,
+        "soldOut": false,
+        "name": "sample print",
+        "price": 20,
+        "description": "placeholder. swap me for something real.",
+        "image": "/img/photos/erik-piti-bc-up-800.webp",
+        "imageAlt": "Placeholder product photo",
+        "url": "/data/products.json",
+        "customFields": []
+    },
+    {
+        "id": "sample-3",
+        "draft": true,
+        "soldOut": true,
+        "name": "sample sold out thing",
+        "price": 15,
+        "description": "placeholder. swap me for something real.",
+        "image": "/img/photos/erik-piti-face-800.webp",
+        "imageAlt": "Placeholder product photo",
+        "url": "/data/products.json",
+        "customFields": []
+    }
+]

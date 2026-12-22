@@ -1,44 +1,44 @@
-<!--
-    simple home: on load, pair random photo + quote from built library
--->
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Pitifulism</title>
-        <link rel="stylesheet" href="style.css">
+        <meta name="description" content="Pitifulism by Erik Calabaza.">
+        <link rel="icon" href="img/favicon.png">
 
         <!-- font imports -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <!--
-        <link href="https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-        -->
-
         <link href="https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
     </head>
-    <body>
-        <!-- static logo - top right -->
+    <body class="home">
+        <!-- the logo opens the menu (js/menu.js) -->
         <header class="site-header">
-            <div class="logo">
-                <img src="img/piti-logo.png" alt="Piti logo" id="site-logo">
-            </div>
+            <button class="logo" id="menu-button" type="button" aria-controls="menu" aria-expanded="false">
+                <img src="img/piti-logo.png" alt="Pitifulism menu" width="400" height="400">
+            </button>
+            <nav class="menu" id="menu" aria-label="Main" inert>
+                <a href="index.html" aria-current="page">home</a>
+                <a href="shop.html">shop</a>
+                <a href="videos.html">videos</a>
+                <a href="events.html">events</a>
+                <a href="contact.html">contact</a>
+            </nav>
         </header>
 
         <main class="stage">
-            <!-- the photo + quote pairing gets built here by main.js -->
+            <h1 class="visually-hidden">Pitifulism</h1>
+            <!-- one random photo + one random quote, filled in by js/home.js -->
             <figure class="pairing" id="pairing">
-                <div class="frame" id="frame">
-                    <img id="pairing-image" src="" alt="" draggable="false">
-                </div>
-                <blockquote class="quote" id="pairing-quote">
-                    <p id="quote-text"></p>
-                </blockquote>
+                <div class="frame" id="frame"></div>
+                <blockquote class="quote" id="quote"><p></p></blockquote>
             </figure>
         </main>
 
-        <script src="main.js"></script>
+        <script type="module" src="js/home.js"></script>
+        <script type="module" src="js/menu.js"></script>
     </body>
 </html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>contact | Pitifulism</title>
+        <meta name="description" content="Get in touch with Pitifulism.">
+        <link rel="icon" href="img/favicon.png">
+
+        <!-- font imports -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="inner">
+        <!-- the logo opens the menu (js/menu.js) -->
+        <header class="site-header">
+            <button class="logo" id="menu-button" type="button" aria-controls="menu" aria-expanded="false">
+                <img src="img/piti-logo.png" alt="Pitifulism menu" width="400" height="400">
+            </button>
+            <nav class="menu" id="menu" aria-label="Main" inert>
+                <a href="index.html">home</a>
+                <a href="shop.html">shop</a>
+                <a href="videos.html">videos</a>
+                <a href="events.html">events</a>
+                <a href="contact.html" aria-current="page">contact</a>
+            </nav>
+        </header>
+
+        <main class="page">
+            <h1 class="visually-hidden">contact</h1>
+            <div class="contact">
+                <img class="photo" src="img/photos/erik-piti-chu-bw-phone-1600.webp" width="1600" height="1054"
+                     alt="Black and white photo of Erik in clown makeup holding up his phone on a bench">
+                <!-- filled in from data/site.json -->
+                <div class="contact-links" id="contact"></div>
+            </div>
+        </main>
+
+        <script type="module" src="js/contact.js"></script>
+        <script type="module" src="js/menu.js"></script>
+    </body>
+</html>
