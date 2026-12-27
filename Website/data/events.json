@@ -1,18 +1,87 @@
 [
     {
         "draft": true,
-        "title": "sample upcoming event",
-        "date": "2030-01-15",
-        "time": "7pm",
-        "place": "venue, city",
+        "title": "placeholder pop-up",
+        "date": "2027-02-06",
+        "time": "noon to 8pm",
+        "place": "tacoma",
+        "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "link": ""
     },
     {
         "draft": true,
-        "title": "sample past event",
-        "date": "2020-06-20",
+        "title": "placeholder block party",
+        "date": "2027-03-05",
+        "time": "4 to 9pm",
+        "place": "south tacoma",
+        "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        "link": "https://example.com"
+    },
+    {
+        "draft": true,
+        "title": "placeholder skate contest with a longer name",
+        "date": "2027-04-17",
+        "time": "11am to 3pm",
+        "place": "north bend",
+        "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        "link": ""
+    },
+    {
+        "folder": "lmnl-shareholder",
+        "flyer": "ls-2",
+        "title": "lmnl shareholder meeting",
+        "date": "2026-10-03",
+        "time": "7pm to midnight",
+        "place": "mad hat tea, 924 broadway, tacoma",
+        "link": "https://lmnl.art/events/shareholder-meeting"
+    },
+    {
+        "folder": "first-friday",
+        "title": "south tacoma first friday",
+        "date": "2026-08-07",
+        "time": "4 to 9pm",
+        "place": "5416 s puget sound ave + 5429 s washington st, tacoma",
+        "link": ""
+    },
+    {
+        "folder": "upcoming-markets",
+        "title": "summer markets",
+        "date": "2026-06-30",
+        "endDate": "2026-08-15",
         "time": "",
-        "place": "venue, city",
+        "place": "shoreline, tacoma + north bend",
+        "link": ""
+    },
+    {
+        "folder": "shp-remodel",
+        "title": "stewart heights skatepark reopening",
+        "date": "2026-05-02",
+        "time": "",
+        "place": "stewart heights park, tacoma",
+        "link": ""
+    },
+    {
+        "folder": "skategoat",
+        "title": "skategoat",
+        "date": "2025-12-06",
+        "time": "",
+        "place": "tacoma",
+        "link": ""
+    },
+    {
+        "folder": "erik-bday-pop-up",
+        "title": "pitiful pop-up #2",
+        "date": "2025-09-20",
+        "time": "noon to 8pm",
+        "place": "",
+        "link": ""
+    },
+    {
+        "folder": "chuy-bday-pop-up",
+        "title": "pitiful pop up: chuy's 25th",
+        "date": "2025-07-12",
+        "time": "noon to 8pm",
+        "place": "",
         "link": ""
     }
 ]

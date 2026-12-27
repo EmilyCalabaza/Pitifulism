@@ -14,7 +14,7 @@
 
         <link rel="stylesheet" href="style.css">
     </head>
-    <body class="inner">
+    <body class="inner photos-to-edge">
         <!-- the logo opens the menu (js/menu.js) -->
         <header class="site-header">
             <button class="logo" id="menu-button" type="button" aria-controls="menu" aria-expanded="false">
@@ -29,10 +29,15 @@
             </nav>
         </header>
 
-        <main class="page">
+        <main class="board-page">
             <h1 class="visually-hidden">events</h1>
-            <!-- filled in from data/events.json -->
-            <div id="events"></div>
+            <!-- both filled in from data/events.json -->
+            <h2 class="events-title">upcoming</h2>
+            <div class="tickets" id="tickets"></div>
+            <h2 class="events-title">past</h2>
+            <div class="board" id="events"></div>
+            <!-- one event's photos. opens when you click its flyer -->
+            <dialog class="gallery" id="gallery"></dialog>
         </main>
 
         <script type="module" src="js/events.js"></script>

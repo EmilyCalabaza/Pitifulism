@@ -30,6 +30,18 @@
     --lifestyle-size: 70vh;   /* smaller = more breathing room around the big photos */
     --shop-name-size: 1.65rem;
     --shop-price-size: 1.35rem;
+
+    /* event tickets */
+    --ticket-paper: #fffdf7;
+    --ticket-stub-1: var(--accent);
+    --ticket-stub-2: var(--accent-quiet);
+    --ticket-stub-3: #c4604a;
+    --ticket-stub-width: 10rem;
+
+    /* events board */
+    --flyer-size: 30vw;
+    --flyer-size-big: 40vw;
+    --board-gap: 2.5vw;
 }
 
 * {
@@ -298,12 +310,9 @@ body.menu-open {
     .menu a,
     .site-header .logo,
     .flyer,
-    .tile img,
-    .tile video {
+    .ticket,
+    .ticket::details-content {
         transition: none;
-    }
-    .tile {
-        animation: none;
     }
 }
 
@@ -733,40 +742,190 @@ button.player:enabled {
     font-size: 1.8rem;
 }
 
-/*  events: wall of flyers ---------- */
-.events + .events {
-    margin-top: 7rem;
+/*  events: tickets, then a board of flyers ----------
+   flyer rows go two big ones, then three, then two... each a little crooked */
+.board-page {
+    padding: max(15vh, 110px) 0 14vh;
 }
 
-.events h2 {
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
+/* "upcoming" and "past" */
+.events-title {
+    width: min(92vw, 1050px);
+    margin: 0 auto 2.5rem;
+    font-family: "Alkatra", cursive;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.2;
 }
 
-.events .message {
-    padding: 2rem 0;
+/* no "upcoming" when nothing is */
+.events-title:has(+ .tickets:empty) {
+    display: none;
 }
 
-.flyers {
+/* tickets: what's coming up. colors and stub size are at the top of this file */
+.tickets {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-    align-items: end; /* flyers of different heights line up along the bottom */
-    gap: 4rem 3rem;
+    gap: 1.75rem;
+    width: min(92vw, 1050px);
+    margin: 0 auto 9vw;
+}
+
+.tickets:empty {
+    display: none;
+}
+
+/* the stub color runs down the left side, and the paper fills the rest */
+.ticket {
+    --stub: var(--ticket-stub-1);
+    position: relative;
+    background: linear-gradient(90deg, var(--stub) var(--ticket-stub-width), var(--ticket-paper) 0);
+    filter: drop-shadow(0 4px 7px rgba(46, 42, 38, 0.16));
+    transition: transform 0.3s ease;
+
+    /* two half circles bitten out where the stub tears off */
+    -webkit-mask: radial-gradient(circle 0.8rem at var(--ticket-stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle 0.8rem at var(--ticket-stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 0.8rem at var(--ticket-stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle 0.8rem at var(--ticket-stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.ticket:nth-child(3n + 2) { --stub: var(--ticket-stub-2); }
+.ticket:nth-child(3n)     { --stub: var(--ticket-stub-3); }
+
+.ticket:nth-child(odd)  { transform: rotate(-0.7deg) translateX(-0.75rem); }
+.ticket:nth-child(even) { transform: rotate(0.5deg) translateX(0.75rem); }
+
+/* straightens out when you hover or open it */
+.ticket:hover,
+.ticket[open] {
+    transform: none;
+}
+
+/* the dotted line you'd tear along */
+.ticket::before {
+    content: "";
+    position: absolute;
+    top: 1.2rem;
+    bottom: 1.2rem;
+    left: calc(var(--ticket-stub-width) - 2px);
+    border-left: 4px dotted var(--ticket-paper);
+}
+
+.ticket summary {
+    display: grid;
+    grid-template-columns: var(--ticket-stub-width) 1fr;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+}
+
+.ticket summary::-webkit-details-marker {
+    display: none;
+}
+
+.ticket summary:focus-visible {
+    outline-offset: -8px;
+}
+
+.ticket-stub {
+    padding: 1.5rem 0;
+    text-align: center;
+    font-family: "Alkatra", cursive;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.ticket-stub span {
+    display: block;
+    font-size: 4rem;
+}
+
+.ticket-front {
+    padding: 1.25rem 2.25rem;
+}
+
+.ticket-front h3 {
+    font-family: "Alkatra", cursive;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+    line-height: 1.15;
+}
+
+.ticket-front p {
+    font-size: 1.25rem;
+}
+
+.ticket-inside {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-left: var(--ticket-stub-width);
+    padding: 0 2.25rem 2rem;
+    font-size: 1.15rem;
+}
+
+.ticket-inside p {
+    max-width: 36rem;
+    margin-bottom: 0.75rem;
+}
+
+.ticket-when {
+    font-weight: 600;
+}
+
+.ticket-inside img,
+.ticket-inside video {
+    display: block;
+    width: 34%;
+    height: auto;
+}
+
+/* unfolds smoothly in browsers that can, just opens in ones that can't */
+.ticket {
+    interpolate-size: allow-keywords;
+}
+
+.ticket::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+
+.ticket[open]::details-content {
+    height: auto;
+}
+
+/* the board: past events */
+.board {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--board-gap);
 }
 
 .flyer {
     display: block;
-    text-decoration: none;
-    transition: transform 0.25s ease;
+    width: var(--flyer-size);
+    transition: transform 0.3s ease;
 }
 
-/* taped up a little crooked, straightens when you hover */
-.flyer:nth-child(3n + 1) { transform: rotate(-1.5deg); }
-.flyer:nth-child(3n + 2) { transform: rotate(1deg); }
-.flyer:nth-child(3n)     { transform: rotate(-0.5deg); }
+.flyer:nth-child(5n + 1),
+.flyer:nth-child(5n + 2) {
+    width: var(--flyer-size-big);
+}
 
+.flyer:nth-child(5n + 1) { transform: rotate(-1.6deg); }
+.flyer:nth-child(5n + 2) { transform: translateY(1.5vw) rotate(1.1deg); }
+.flyer:nth-child(5n + 3) { transform: translateY(1vw) rotate(0.8deg); }
+.flyer:nth-child(5n + 4) { transform: translateY(-0.5vw) rotate(-1.2deg); }
+.flyer:nth-child(5n)     { transform: translateY(1.2vw) rotate(1.8deg); }
+
+/* straightens out when you hover */
 .flyer:hover {
-    transform: rotate(0deg) scale(1.03);
+    transform: rotate(0deg) scale(1.02);
 }
 
 .flyer img,
@@ -774,8 +933,6 @@ button.player:enabled {
     display: block;
     width: 100%;
     height: auto;
-    margin-bottom: 1.25rem;
-    border-radius: 4px;
     box-shadow: var(--photo-shadow);
 }
 
@@ -784,184 +941,119 @@ button.player:enabled {
     object-fit: cover;
 }
 
-.flyer h3 {
-    font-size: 1.5rem;
-}
-
-/*  event gallery: opens over the page ---------- */
-.gallery {
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    padding: 3vh 5vw 10vh;
-    color: var(--ink);
-    background: var(--bg);
-    border: 0;
-    overflow-y: auto;
-}
-
-.gallery-close,
-.viewer button {
-    font-family: "Alkatra", cursive;
-    font-size: 1.25rem;
-    padding: 0.5rem 0;
-    color: inherit;
-    background: none;
-    border: 0;
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-underline-offset: 0.25em;
-    cursor: pointer;
-}
-
-.gallery-layout {
-    display: grid;
-    grid-template-columns: minmax(220px, 1fr) 3fr;
-    align-items: start;
-    gap: 4vw;
-    max-width: 1500px;
-    margin: 3vh auto 0;
-}
-
-/* the flyer and details stay put while the photos scroll */
-.gallery-info {
-    position: sticky;
-    top: 0;
-}
-
-.gallery-info h2 {
-    font-size: 2rem;
-    margin: 1.5rem 0 0.5rem;
-}
-
-.gallery-info a {
-    display: inline-block;
-    margin-top: 0.75rem;
-}
-
-.gallery-photos {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-flow: dense; /* small photos fill the gaps around big ones */
-    gap: 1rem;
-}
-
-.gallery-photos.few {
-    grid-template-columns: repeat(2, 1fr);
-}
-
-.tile {
-    display: block;
-    width: 100%;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    animation: tile-in 0.6s ease backwards;
-    animation-delay: calc(var(--order) * 50ms);
-}
-
-@keyframes tile-in {
-    from {
-        opacity: 0;
-        transform: translateY(16px) rotate(2deg);
-    }
-}
-
-.tile img,
-.tile video {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 4px;
-    transition: transform 0.25s ease;
-}
-
-.tile:hover img,
-.tile:hover video {
-    transform: rotate(-1deg) scale(1.02);
-}
-
-.gallery-photos .tile img,
-.gallery-photos .tile video {
-    height: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-}
-
-/* small galleries are often more flyers, so don't crop them */
-.gallery-photos.few {
-    align-items: start;
-}
-
-.gallery-photos.few .tile img,
-.gallery-photos.few .tile video {
-    height: auto;
-    aspect-ratio: auto;
-}
-
-/* every so often, a big one */
-.gallery-photos:not(.few) .tile:nth-child(9n + 1),
-.gallery-photos:not(.few) .tile:nth-child(9n + 6) {
-    grid-column: span 2;
-    grid-row: span 2;
-}
-
-/* events with a flyer and no photos */
-.gallery.flyer-only .gallery-layout {
-    grid-template-columns: minmax(0, 460px);
-    justify-content: center;
-}
-
-.flyer-only .gallery-photos {
-    display: none;
-}
-
-/*  viewer: one photo, big ---------- */
+/*  event gallery: opens over the page, edge to edge ---------- */
+.gallery,
 .viewer {
     width: 100%;
     max-width: none;
     height: 100dvh;
     max-height: none;
-    padding: 2vh 3vw;
-    color: var(--ink);
+    padding: 0;
     background: var(--bg);
     border: 0;
 }
 
-.viewer[open] {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 1.5vh;
+.gallery {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.gallery-row {
+    display: flex;
+}
+
+.gallery-row:last-child {
+    overflow: clip; /* nothing to overlap below the last row */
+}
+
+.tile {
+    position: relative;
+    flex: calc(var(--ratio) * 100) 1 0; /* x 100 so one photo alone still fills its row */
+    min-width: 0;
+    aspect-ratio: var(--ratio);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+/* photos stick out 1px under the next one, so no slivers of background show between */
+.tile img,
+.tile video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% + 1px);
+    height: calc(100% + 1px);
+    object-fit: cover;
+}
+
+.tile:focus-visible {
+    outline-offset: -6px;
+}
+
+/* events that are only a flyer: show it as big as the screen allows */
+.just-flyer .tile {
+    height: 100dvh;
+    aspect-ratio: auto;
+}
+
+.just-flyer .tile img,
+.just-flyer .tile video {
+    object-fit: contain;
+}
+
+/* round buttons with a drawing on them */
+.icon-button {
+    position: fixed;
+    z-index: 2;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0.7rem;
+    background: var(--bg);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.icon-button[hidden] {
+    display: none;
+}
+
+.icon-button img {
+    display: block;
+    width: 100%;
+}
+
+.icon-button.close {
+    top: 1.25rem;
+    right: 1.5rem;
+}
+
+.icon-button.arrow-left,
+.icon-button.arrow-right {
+    top: calc(50% - 1.6rem);
+}
+
+.icon-button.arrow-left { left: 1.5rem; }
+.icon-button.arrow-right { right: 1.5rem; }
+
+/*  viewer: one photo, as big as the screen allows ---------- */
+.viewer {
+    overflow: hidden;
 }
 
 .viewer-stage {
     display: grid;
     place-items: center;
-    min-height: 0;
+    width: 100%;
+    height: 100%;
 }
 
 .viewer-stage img,
 .viewer-stage video {
-    max-width: 100%;
-    max-height: 100%;
-    min-height: 0;
-    width: auto;
-    height: auto;
-    border-radius: 4px;
-    box-shadow: var(--photo-shadow);
-}
-
-.viewer-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
-}
-
-.viewer-count {
-    min-width: 4rem;
-    text-align: center;
+    display: block;
+    max-width: 100vw;
+    max-height: 100dvh;
 }
 
 /*  contact (and the 404 page)  */
@@ -1100,26 +1192,33 @@ button.player:enabled {
     }
     .arrow.left { left: 0.5rem; }
     .arrow.right { right: 0.5rem; }
-    /* two flyers across, gallery stacked */
-    .flyers {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2.5rem 1.25rem;
-    }
-    .flyer h3 {
+    /* events: smaller tickets, one flyer at a time */
+    .ticket-stub {
         font-size: 1.15rem;
     }
-    .gallery-layout {
-        grid-template-columns: 1fr;
-        gap: 2rem;
+    .ticket-stub span {
+        font-size: 2.6rem;
     }
-    .gallery-info {
-        position: static;
+    .ticket-front {
+        padding: 1rem 1.25rem;
     }
-    .gallery-photos {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.6rem;
+    .ticket-front p {
+        font-size: 1.05rem;
     }
-    .viewer-controls {
-        gap: 1.25rem;
+    .ticket-inside {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0 1.25rem 1.5rem;
+        font-size: 1.05rem;
+    }
+    .ticket-inside img,
+    .ticket-inside video {
+        width: 100%;
+    }
+    :root {
+        --ticket-stub-width: 5.75rem;
+        --flyer-size: 84vw;
+        --flyer-size-big: 90vw;
+        --board-gap: 7vw;
     }
 }

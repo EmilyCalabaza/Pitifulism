@@ -53,6 +53,10 @@ Cloudflare refuses files over 25 MB.
    - `endDate` is only for events longer than a day
    - `flyer` is only for when the flyer isn't named after the folder
 
+Upcoming events are tickets: the date, title and place on the front, then the time, `details`,
+`link` and flyer when it opens. A ticket doesn't need a folder or flyer yet. The day after an
+event ends it becomes a flyer on the board, so add its folder and flyer by then or it won't show.
+
 Each gallery has its own link to share, like `/events#first-friday`.
 
 ### Add a product
