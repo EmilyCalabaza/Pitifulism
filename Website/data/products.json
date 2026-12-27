@@ -3,9 +3,7 @@
         "id": "piti-hoodie",
         "folder": "piti-hoodie",
         "name": "piti hoodie",
-        "price": null,
-        "image": "/img/shop/piti-hoodie/ph-grn-1-800.webp",
-        "url": "/data/products.json",
+        "price": 65,
         "description": "",
         "colors": {
             "green": {
@@ -17,17 +15,11 @@
                 "swatch": "#1c1a19"
             }
         },
-        "customFields": [
-            {
-                "name": "Color",
-                "type": "dropdown",
-                "options": "green|black"
-            },
-            {
-                "name": "Size",
-                "type": "dropdown",
-                "options": "S|M|L|XL"
-            }
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
         ],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
@@ -36,9 +28,7 @@
         "id": "piti-tee-puff",
         "folder": "piti-tee-puff",
         "name": "piti puff tee",
-        "price": null,
-        "image": "/img/shop/piti-tee-puff/ptp-brn-1-800.webp",
-        "url": "/data/products.json",
+        "price": 40,
         "description": "",
         "colors": {
             "brown": {
@@ -50,17 +40,11 @@
                 "swatch": "#2f4a2c"
             }
         },
-        "customFields": [
-            {
-                "name": "Color",
-                "type": "dropdown",
-                "options": "brown|green"
-            },
-            {
-                "name": "Size",
-                "type": "dropdown",
-                "options": "S|M|L|XL"
-            }
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
         ],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
@@ -69,16 +53,13 @@
         "id": "piti-tee",
         "folder": "piti-tee",
         "name": "piti tee",
-        "price": null,
-        "image": "/img/shop/piti-tee/pt-blk-1-800.webp",
-        "url": "/data/products.json",
+        "price": 35,
         "description": "",
-        "customFields": [
-            {
-                "name": "Size",
-                "type": "dropdown",
-                "options": "S|M|L|XL"
-            }
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
         ],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
@@ -87,16 +68,13 @@
         "id": "eott-tee",
         "folder": "eott-tee",
         "name": "eyes of the totem tee",
-        "price": null,
-        "image": "/img/shop/eott-tee/eott-1-800.webp",
-        "url": "/data/products.json",
+        "price": 35,
         "description": "",
-        "customFields": [
-            {
-                "name": "Size",
-                "type": "dropdown",
-                "options": "S|M|L|XL"
-            }
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
         ],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
@@ -105,9 +83,7 @@
         "id": "uni-hoodie",
         "folder": "uni-hoodie",
         "name": "uni hoodie",
-        "price": null,
-        "image": "/img/shop/uni-hoodie/black-1-800.webp",
-        "url": "/data/products.json",
+        "price": 60,
         "description": "",
         "colors": {
             "black": {
@@ -115,17 +91,11 @@
                 "swatch": "#1c1a19"
             }
         },
-        "customFields": [
-            {
-                "name": "Color",
-                "type": "dropdown",
-                "options": "black"
-            },
-            {
-                "name": "Size",
-                "type": "dropdown",
-                "options": "S|M|L|XL"
-            }
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
         ],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
@@ -134,9 +104,7 @@
         "id": "uni-hoodie-crop",
         "folder": "uni-hoodie",
         "name": "uni crop hoodie",
-        "price": null,
-        "image": "/img/shop/uni-hoodie/black-crop-1-800.webp",
-        "url": "/data/products.json",
+        "price": 60,
         "description": "",
         "colors": {
             "black": {
@@ -144,17 +112,11 @@
                 "swatch": "#1c1a19"
             }
         },
-        "customFields": [
-            {
-                "name": "Color",
-                "type": "dropdown",
-                "options": "black"
-            },
-            {
-                "name": "Size",
-                "type": "dropdown",
-                "options": "S|M|L|XL"
-            }
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
         ],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
@@ -163,9 +125,7 @@
         "id": "uni-tee",
         "folder": "uni-tee",
         "name": "uni tee",
-        "price": null,
-        "image": "/img/shop/uni-tee/black-1-800.webp",
-        "url": "/data/products.json",
+        "price": 35,
         "description": "",
         "colors": {
             "black": {
@@ -177,17 +137,11 @@
                 "swatch": "#ffffff"
             }
         },
-        "customFields": [
-            {
-                "name": "Color",
-                "type": "dropdown",
-                "options": "black|white"
-            },
-            {
-                "name": "Size",
-                "type": "dropdown",
-                "options": "S|M|L|XL"
-            }
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
         ],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
@@ -196,9 +150,7 @@
         "id": "uni-tee-crop",
         "folder": "uni-tee",
         "name": "uni crop tee",
-        "price": null,
-        "image": "/img/shop/uni-tee/black-crop-1-800.webp",
-        "url": "/data/products.json",
+        "price": 35,
         "description": "",
         "colors": {
             "black": {
@@ -210,17 +162,11 @@
                 "swatch": "#ffffff"
             }
         },
-        "customFields": [
-            {
-                "name": "Color",
-                "type": "dropdown",
-                "options": "black|white"
-            },
-            {
-                "name": "Size",
-                "type": "dropdown",
-                "options": "S|M|L|XL"
-            }
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
         ],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
@@ -229,11 +175,9 @@
         "id": "caravelle-deck",
         "folder": "caravelle-deck",
         "name": "caravelle deck",
-        "price": null,
-        "image": "/img/shop/caravelle-deck/deck-1-800.webp",
-        "url": "/data/products.json",
+        "price": 60,
         "description": "",
-        "customFields": [],
+        "sizes": [],
         "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "sizeGuide": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
     }

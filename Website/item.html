@@ -14,7 +14,7 @@
 
         <link rel="stylesheet" href="style.css">
     </head>
-    <body class="inner photos-to-edge">
+    <body class="inner photos-to-edge sells">
         <!-- the logo opens the menu (js/menu.js) -->
         <header class="site-header">
             <button class="logo" id="menu-button" type="button" aria-controls="menu" aria-expanded="false">
@@ -30,15 +30,12 @@
         </header>
 
         <main class="page item-page">
-            <!-- only shows once the store is connected -->
-            <button class="cart-link snipcart-checkout" id="cart" type="button" hidden>
-                cart (<span class="snipcart-items-count">0</span>)
-            </button>
             <!-- filled in from data/products.json -->
             <div class="item" id="item"></div>
         </main>
 
         <script type="module" src="js/item.js"></script>
         <script type="module" src="js/menu.js"></script>
+        <script type="module" src="js/cart.js"></script>
     </body>
 </html>

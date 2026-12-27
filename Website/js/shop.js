@@ -3,11 +3,9 @@
 // photos go between them, is in data/shop-grid.json
 import { loadData, el, message, fill } from "./shared.js";
 import { loadProducts, priceText, colorsOf, photosOf, photoNamed, itemLink, eye } from "./products.js";
-import { startCart } from "./cart.js";
 
 fill("shop", async () => {
-    const [products, grid, site] = await Promise.all([loadProducts(), loadData("shop-grid"), loadData("site")]);
-    startCart(site);
+    const [products, grid] = await Promise.all([loadProducts(), loadData("shop-grid")]);
     if (!products.length) return [message("nothing for sale right now")];
 
     const tiles = [];

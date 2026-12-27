@@ -31,6 +31,13 @@
     --shop-name-size: 1.65rem;
     --shop-price-size: 1.35rem;
 
+    /* cart briefcase */
+    --case-shell: #3f6d99;
+    --case-trim: #d5d8db;
+    --case-lining: #4b5270;
+    --case-paper: #fffdf7;
+    --case-photo-size: 175px;
+
     /* event tickets */
     --ticket-paper: #fffdf7;
     --ticket-stub-1: var(--accent);
@@ -311,8 +318,13 @@ body.menu-open {
     .site-header .logo,
     .flyer,
     .ticket,
-    .ticket::details-content {
+    .ticket::details-content,
+    .cart-button img {
         transition: none;
+    }
+    .cart-button.wiggle,
+    .case-lid {
+        animation: none;
     }
 }
 
@@ -352,23 +364,10 @@ body.menu-open {
 }
 
 /*  shop  */
-.cart-link {
-    display: block;
-    margin: 0 0 2rem auto;
-}
-
-.cart-link[hidden] {
-    display: none;
-}
-
 /* grid: photos touch each other and the edges of the screen.
    big lifestyle photos take up 2 x 2 spots with some air around them */
 .shop {
     padding: max(16vh, 120px) 0 12vh;
-}
-
-.shop .cart-link {
-    margin: 0 3vw 1.5rem auto;
 }
 
 .shop-grid {
@@ -486,14 +485,6 @@ body.menu-open {
 .item-page {
     max-width: none;
     padding: 0;
-}
-
-.item-page .cart-link {
-    position: absolute;
-    top: 4vh;
-    right: calc(3vw + 7.5vh + 2rem); /* left of the logo */
-    z-index: 5;
-    margin: 0;
 }
 
 .item {
@@ -666,8 +657,7 @@ body.menu-open {
     padding: 0.25rem 2rem 1.25rem 0;
 }
 
-.buy,
-.cart-link {
+.buy {
     font-family: "Alkatra", cursive;
     font-size: 1.15rem;
     padding: 0.55rem 1.4rem;
@@ -682,8 +672,7 @@ body.menu-open {
     margin-top: 1.25rem;
 }
 
-.buy:hover,
-.cart-link:hover {
+.buy:hover {
     background: var(--ink-soft);
 }
 
@@ -1083,26 +1072,384 @@ button.player:enabled {
     padding-top: 0;
 }
 
-/*  Snipcart cart + checkout, in our colors  */
-.snipcart {
-    --bgColor-default: #fffdf7;
-    --bgColor-alt: var(--bg);
-    --color-default: var(--ink);
-    --color-alt: var(--ink-soft);
-    --color-icon: var(--ink);
-    --color-link: var(--ink);
-    --color-buttonPrimary: var(--bg);
-    --bgColor-buttonPrimary: var(--ink);
-    --borderColor-buttonPrimary: var(--ink);
-    --color-buttonPrimary-hover: var(--bg);
-    --bgColor-buttonPrimary-hover: var(--ink-soft);
-    --borderColor-buttonPrimary-hover: var(--ink-soft);
-    --color-badge: var(--ink);
-    --bgColor-badge: var(--bg);
+/*  cart: the briefcase ----------
+   colors are at the top of this file. the button's drawing is img/briefcase.svg */
+.cart-button {
+    position: fixed; /* always in reach, even when the logo scrolls away */
+    top: 3vh;
+    right: calc(3vw + max(7.5vh, 48px) + 1.25rem); /* just left of the logo */
+    z-index: 9; /* under the menu */
+    width: calc(max(7.5vh, 48px) + 0.5rem);
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
 }
 
-/*  medium screens: item page stacks  */
+.cart-button[hidden],
+.cart-count[hidden],
+.case-bottom[hidden],
+.case-undo[hidden] {
+    display: none;
+}
+
+.cart-button img {
+    display: block;
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.cart-button:hover img {
+    transform: rotate(6deg);
+}
+
+.cart-count {
+    position: absolute;
+    right: -0.1rem;
+    bottom: -0.1rem;
+    min-width: 1.6rem;
+    padding: 0 0.3rem;
+    font-family: "Alkatra", cursive;
+    font-size: 1rem;
+    line-height: 1.6rem;
+    text-align: center;
+    color: var(--ink);
+    background: var(--accent);
+    border-radius: 1rem;
+}
+
+/* when you add something */
+.cart-button.wiggle {
+    animation: wiggle 0.6s ease;
+}
+
+@keyframes wiggle {
+    20% { transform: rotate(-14deg) scale(1.1); }
+    40% { transform: rotate(11deg) scale(1.1); }
+    60% { transform: rotate(-7deg); }
+    80% { transform: rotate(4deg); }
+}
+
+.cart {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 2dvh 0;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    overflow: hidden;
+}
+
+.cart[open] {
+    display: grid;
+    place-items: center;
+}
+
+.cart::backdrop {
+    background: rgba(246, 241, 228, 0.88);
+}
+
+/* the case, seen from above: lid at the top, then the tray, then the handle */
+.case {
+    display: flex;
+    flex-direction: column;
+    width: min(94vw, 760px);
+    max-height: 96dvh;
+    perspective: 1400px;
+}
+
+.case-lid,
+.case-tray {
+    border: 12px solid var(--case-shell);
+    outline: 3px solid var(--case-trim);
+    outline-offset: -5px;
+    /* quilted lining */
+    background:
+        repeating-linear-gradient(45deg, transparent 0 25px, rgba(0, 0, 0, 0.22) 25px 27px),
+        repeating-linear-gradient(-45deg, transparent 0 25px, rgba(0, 0, 0, 0.22) 25px 27px),
+        var(--case-lining);
+}
+
+.case-lid {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    height: 16dvh; /* short, so there is more room for what is packed */
+    border-radius: 34px 34px 6px 6px;
+    transform-origin: bottom;
+    animation: lid-open 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+@keyframes lid-open {
+    from { transform: rotateX(-105deg); }
+}
+
+/* Piti in the lid's mirror */
+.case-lid > img {
+    height: 11dvh;
+    padding: 0.5rem;
+    background: var(--case-trim);
+    border-radius: 48% 52% 50% 50%;
+    transform: rotate(-6deg);
+}
+
+/* the thin x in the lid, for smaller screens. bigger ones use the one in the corner */
+.case-close {
+    display: none;
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.25rem;
+    width: 3.25rem;
+    padding: 0.6rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.case-close img {
+    display: block;
+    width: 100%;
+}
+
+/* where you can grab the case to pull it closed */
+.case-lid,
+.case-bottom,
+.case-handle,
+.case-items:not(:has(.case-item)) {
+    touch-action: none;
+}
+
+/* undo the last remove. sits in the lid, right above the line where the case opens.
+   the arrow and its orange are in img/undo.svg */
+.case-undo {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.25rem;
+    width: 3.25rem;
+    padding: 0.35rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    animation: undo-pop 0.35s ease;
+}
+
+.case-undo img {
+    display: block;
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.case-undo:hover img {
+    transform: rotate(-14deg);
+}
+
+@keyframes undo-pop {
+    from { transform: scale(0); }
+    70% { transform: scale(1.2); }
+}
+
+.case-tray {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-radius: 6px 6px 34px 34px;
+}
+
+/* the packed things scroll inside the case. the total stays put */
+.case-items {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--case-trim) transparent;
+}
+
+/* packed things: photos on paper, a little crooked. grab one to toss it out */
+.case-item {
+    display: grid;
+    grid-template-columns: var(--case-photo-size) 1fr auto;
+    gap: 1.5rem;
+    padding: 0.9rem;
+    background: var(--case-paper);
+    box-shadow: var(--photo-shadow);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y; /* phones: up and down scrolls, sideways drags */
+}
+
+.case-item:nth-child(3n + 1) { transform: rotate(-0.7deg); }
+.case-item:nth-child(3n + 2) { transform: rotate(0.5deg); }
+.case-item:nth-child(3n)     { transform: rotate(-0.3deg); }
+
+.case-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* product-only photos (the ones ending in -cart) show whole */
+.case-item img.cut-out {
+    object-fit: contain;
+}
+
+.case-words,
+.case-side {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.15rem;
+}
+
+.case-side {
+    align-items: flex-end;
+}
+
+.case-item h3 {
+    font-family: "Alkatra", cursive;
+    font-weight: 400;
+    font-size: 1.8rem;
+    line-height: 1.15;
+}
+
+.case-item h3 a {
+    text-decoration: none;
+}
+
+.case-price {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.case-amount {
+    display: flex;
+    align-items: center;
+    margin: auto 0 0 -0.7rem;
+}
+
+.case-amount span {
+    min-width: 1.75rem;
+    text-align: center;
+}
+
+.case-amount button,
+.case-remove {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-family: "Alkatra", cursive;
+    font-size: 1.5rem;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.case-amount button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.case-remove {
+    font-size: 1.2rem;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.2em;
+}
+
+.case-remove {
+    margin-top: auto;
+}
+
+/* the spot something was just dragged from */
+.case-item.lifted {
+    opacity: 0.25;
+}
+
+/* the copy that follows your finger or mouse */
+.case-item.dragging {
+    position: fixed;
+    z-index: 3;
+    transform: none;
+    list-style: none;
+    box-shadow: 0 18px 30px rgba(46, 42, 38, 0.35);
+    pointer-events: none;
+}
+
+.let-go {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0.3rem 1.1rem;
+    font-family: "Alkatra", cursive;
+    font-size: 1.4rem;
+    white-space: nowrap;
+    background: var(--accent);
+    border-radius: 4px;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-3deg);
+    transition: opacity 0.15s ease;
+}
+
+.dragging.leaving .let-go {
+    opacity: 1;
+}
+
+.case-empty {
+    padding: 5dvh 1rem;
+    text-align: center;
+    font-family: "Alkatra", cursive;
+    font-size: 1.7rem;
+    color: var(--case-paper);
+}
+
+.case-empty a {
+    font-size: 1.3rem;
+}
+
+.case-bottom {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.5rem;
+    background: var(--case-paper);
+    border-radius: 0 0 20px 20px;
+}
+
+.case-total {
+    font-family: "Alkatra", cursive;
+    font-size: 1.8rem;
+}
+
+.case-bottom .buy {
+    margin: 0;
+}
+
+.case-handle {
+    flex: none;
+    align-self: center;
+    width: 150px;
+    height: 30px;
+    border: 11px solid var(--case-shell);
+    border-top: 0;
+    border-radius: 0 0 22px 22px;
+}
+
+/*  medium screens: item page stacks, cart x moves into the lid  */
 @media (max-width: 900px) {
+    .cart > .close {
+        display: none;
+    }
+    .case-close {
+        display: block;
+    }
     .item {
         grid-template-columns: 1fr;
         padding-top: 110px; /* room for the logo */
@@ -1192,6 +1539,43 @@ button.player:enabled {
     }
     .arrow.left { left: 0.5rem; }
     .arrow.right { right: 0.5rem; }
+    /* cart: smaller photos, price and remove move under the name */
+    .cart-button {
+        top: 2.1vh;
+        right: calc(4vw + max(9.5vw, 38px) + 1rem);
+        width: 3.4rem;
+    }
+    .case-items {
+        gap: 1rem;
+        padding: 1rem 0.8rem;
+    }
+    .case-item {
+        grid-template-columns: var(--case-photo-size) 1fr;
+        grid-template-rows: 1fr auto;
+        gap: 0 1rem;
+        padding: 0.7rem;
+    }
+    .case-item > a {
+        grid-row: span 2;
+    }
+    .case-item h3 {
+        font-size: 1.45rem;
+    }
+    .case-side {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .case-lid {
+        height: 12dvh;
+    }
+    .case-lid > img {
+        height: 8dvh;
+    }
+    .case-bottom {
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem;
+    }
     /* events: smaller tickets, one flyer at a time */
     .ticket-stub {
         font-size: 1.15rem;
@@ -1216,6 +1600,7 @@ button.player:enabled {
         width: 100%;
     }
     :root {
+        --case-photo-size: 125px;
         --ticket-stub-width: 5.75rem;
         --flyer-size: 84vw;
         --flyer-size-big: 90vw;

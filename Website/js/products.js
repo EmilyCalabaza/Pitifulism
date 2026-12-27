@@ -29,8 +29,19 @@ export function colorsOf(product) {
 export function photosOf(product, color) {
     const start = product.colors?.[color]?.photos;
     return galleries[product.folder]
+        .filter((file) => !file.name.endsWith("-cart"))
         .filter((file) => !start || file.name.replace(/-\d+$/, "") === start)
         .map((file) => photo(product, file, color));
+}
+
+// the photo for the briefcase: just the product, nobody wearing it. it's the one
+// named like the others but ending in -cart (ph-grn-cart). until there is one,
+// this uses the first regular photo
+export function cartPhotoOf(product, color) {
+    const start = product.colors?.[color]?.photos;
+    const file = galleries[product.folder]
+        .find(({ name }) => (start ? name === `${start}-cart` : name.endsWith("-cart")));
+    return file ? { ...photo(product, file, color), cutOut: true } : photosOf(product, color)[0];
 }
 
 // one photo by its file name

@@ -23,7 +23,7 @@ All of the content is in `Website/data/`:
 | `shop-grid.json` | the order of the shop, and its lifestyle photos |
 | `videos.json` | videos. `youtube` is the part after `v=` in a YouTube link |
 | `events.json` | events. Dates are `YYYY-MM-DD`, and events move to "past" by themselves |
-| `site.json` | email, Instagram name (no @), shipping text, and the store key |
+| `site.json` | email, Instagram name (no @), and shipping text |
 
 `"draft": true` hides an item from the public. Drafts show on your own computer, or on
 the live site with `?drafts` on the end of the address (`/shop?drafts`). It's hidden,
@@ -66,10 +66,8 @@ Copy one in `products.json`, then:
 - set `id` to something no other product has, and don't change it later
 - set `folder` to its folder name in `originals/shop/`
 - set `price` to a number, like `30`. `null` shows "$--" and can't be bought
-- leave `url` as it is. Snipcart reads that file to check prices at checkout
-- put choices in `customFields`, separated by `|`, or use `[]` if there are none
-- if it comes in colors, list them in `colors` and in the Color `customFields`, spelled the
-  same. `photos` is how that color's photo names start, so `ph-grn` uses `ph-grn-1`,
+- list its `sizes`, or use `[]` if it only comes in one
+- if it comes in colors, list them in `colors`. `photos` is how that color's photo names start, so `ph-grn` uses `ph-grn-1`,
   `ph-grn-2` and so on. `swatch` is the color of its dot
 - add its `id` to `shop-grid.json` where you want it. Give a spot a `photo` to make it a
   lifestyle photo, and `"big": true` to make it 2 x 2. `"zoom": 1.08` crops in to hide faded corners
@@ -77,8 +75,11 @@ Copy one in `products.json`, then:
 Each item has its own link, like `/item#piti-hoodie/black`. To use hand-drawn gallery arrows,
 replace `img/arrow-left.svg` and `img/arrow-right.svg`.
 
-Stock is counted in the Snipcart dashboard, not here. When something runs out, add
-`"soldOut": true` so the shop says so.
+For the briefcase, add a photo of only the product named like the others but ending in
+`-cart`, like `ph-grn-cart.jpg` or `black-crop-cart.jpg`. A PNG with no background looks best.
+It won't show in the item's gallery. Without one, the briefcase uses the first photo.
+
+When something runs out, add `"soldOut": true`. Once Square is connected it will keep count.
 
 ## Put it online
 
@@ -93,12 +94,14 @@ After that, every push to `main` updates the site.
 (no `www`) means switching the domain's nameservers to Cloudflare. If the domain
 has email on it, check that the MX and TXT records were copied over first.
 
-## Open the store
+## The cart
 
-1. Erik creates the Snipcart account, so he owns it. Test mode is free.
-2. In Snipcart, set the default domain to the live site and connect a payment processor.
-3. Put the **public test** key in `site.json` as `snipcartKey`. Never put a secret key in this repo.
-4. Set shipping and taxes in Snipcart, and set stock for each product.
-5. Make sure every product has a price. Place a test order, including one with a size and one
-   for something out of stock.
-6. Swap in the public live key.
+The briefcase cart works, but checkout isn't connected. The plan is Square:
+
+1. Erik owns the Square account. Products and starting stock go in there.
+2. A small Cloudflare Function checks prices and asks Square for a checkout page. Its
+   private key goes in Cloudflare's settings. **Never put it in this repo.**
+3. Test in Square's sandbox first: buying a size, selling out, and whether an in-person
+   sale lowers the online stock.
+
+Before that: the prices in `products.json` are made up. Replace them.

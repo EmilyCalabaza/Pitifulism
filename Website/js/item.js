@@ -1,15 +1,13 @@
 // item: one product. the address says which: item.html#piti-hoodie/black
 import { loadData, el, fill, message } from "./shared.js";
-import { loadProducts, hasPrice, priceText, colorsOf, photosOf, itemLink, eye } from "./products.js";
-import { startCart } from "./cart.js";
+import { loadProducts, priceText, colorsOf, photosOf, itemLink, eye } from "./products.js";
+import { addToCart, canBuy } from "./cart.js";
 
 let products = [];
 let site = {};
-let storeOpen = false;
 
 await fill("item", async () => {
     [products, site] = await Promise.all([loadProducts(), loadData("site")]);
-    storeOpen = startCart(site);
     return build();
 });
 window.addEventListener("hashchange", () => fill("item", async () => build()));
@@ -27,7 +25,7 @@ function build() {
     function pickColor(name) {
         gallery.show(photosOf(product, name));
         if (name) {
-            buy.choose("Color", name);
+            buy.choose("color", name);
             history.replaceState(null, "", itemLink(product, name)); // so the link you copy has the color
         }
     }
@@ -43,10 +41,9 @@ function build() {
     if (colors.length) {
         info.append(choices("color", colors, color, pickColor, (name) => [eye(product, name)]));
     }
-    for (const field of product.customFields.filter((f) => f.name !== "Color")) {
+    if (product.sizes.length) {
         // nothing picked yet, so nobody orders the wrong size by accident
-        info.append(choices(field.name.toLowerCase(), field.options.split("|"), null,
-            (option) => buy.choose(field.name, option), (option) => [option]));
+        info.append(choices("size", product.sizes, null, (size) => buy.choose("size", size), (size) => [size]));
     }
 
     info.append(
@@ -118,42 +115,28 @@ function choices(label, options, picked, onPick, contents) {
 }
 
 function buyButton(product) {
-    const canBuy = storeOpen && hasPrice(product) && !product.draft && !product.soldOut;
-    const waitingOn = new Set(product.customFields.map((field) => field.name)); // still to be picked
+    const picked = {};
     const element = el("button", { className: "buy", type: "button" });
 
     function update() {
-        const [next] = waitingOn;
-        element.disabled = !canBuy || Boolean(next);
+        const needsSize = product.sizes.length > 0 && !picked.size;
+        element.disabled = !canBuy(product) || needsSize;
         if (product.soldOut) element.textContent = "sold out";
-        else if (!canBuy) element.textContent = "not open yet";
-        else element.textContent = next ? `pick a ${next.toLowerCase()}` : "add to cart";
+        else if (!canBuy(product)) element.textContent = "not for sale yet";
+        else element.textContent = needsSize ? "pick a size" : "add to cart";
     }
     update();
 
-    // Snipcart reads everything it needs from these data- attributes
-    if (canBuy) {
-        element.classList.add("snipcart-add-item");
-        Object.assign(element.dataset, {
-            itemId: product.id,
-            itemName: product.name,
-            itemPrice: product.price,
-            itemUrl: product.url,
-            itemImage: product.image,
-            itemDescription: product.description,
-        });
-    }
-    product.customFields.forEach((field, i) => {
-        element.setAttribute(`data-item-custom${i + 1}-name`, field.name);
-        element.setAttribute(`data-item-custom${i + 1}-options`, field.options);
+    element.addEventListener("click", () => {
+        addToCart(product, picked.color, picked.size);
+        element.textContent = "packed!";
+        setTimeout(update, 1200);
     });
 
     return {
         element,
-        choose(name, value) {
-            const i = product.customFields.findIndex((field) => field.name === name);
-            if (i >= 0) element.setAttribute(`data-item-custom${i + 1}-value`, value);
-            waitingOn.delete(name);
+        choose(what, value) {
+            picked[what] = value;
             update();
         },
     };
