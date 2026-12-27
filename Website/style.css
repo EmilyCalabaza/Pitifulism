@@ -23,6 +23,13 @@
     --menu-quotes: var(--bg);
     --menu-width: 300px;      /* how far the page gets pushed on desktop */
     --menu-speed: 0.5s;
+
+    /* shop grid */
+    --shop-columns: 4;        /* 2 on phones, see small screens at the bottom */
+    --shop-row-gap: 2.5rem;
+    --lifestyle-size: 70vh;   /* smaller = more breathing room around the big photos */
+    --shop-name-size: 1.65rem;
+    --shop-price-size: 1.35rem;
 }
 
 * {
@@ -98,6 +105,11 @@ a {
 
 .menu-open .site-header .logo {
     transform: rotate(-12deg);
+}
+
+/* in the shop the logo scrolls away, since it would disappear on top of dark photos */
+.photos-to-edge:not(.menu-open) .site-header {
+    position: absolute;
 }
 
 /*  menu ----------
@@ -284,8 +296,14 @@ body.menu-open {
     body,
     .menu,
     .menu a,
-    .site-header .logo {
+    .site-header .logo,
+    .flyer,
+    .tile img,
+    .tile video {
         transition: none;
+    }
+    .tile {
+        animation: none;
     }
 }
 
@@ -334,46 +352,309 @@ body.menu-open {
     display: none;
 }
 
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-    gap: 4rem 3rem;
+/* grid: photos touch each other and the edges of the screen.
+   big lifestyle photos take up 2 x 2 spots with some air around them */
+.shop {
+    padding: max(16vh, 120px) 0 12vh;
 }
 
-.products .message {
+.shop .cart-link {
+    margin: 0 3vw 1.5rem auto;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--shop-columns), 1fr);
+    grid-auto-flow: dense;
+    row-gap: var(--shop-row-gap);
+}
+
+.shop-grid .message {
     grid-column: 1 / -1;
 }
 
-.product .photo {
+.tile-photo {
+    display: block;
+    overflow: hidden; /* trims zoomed photos */
+}
+
+.tile-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    margin-bottom: 1.75rem;
 }
 
-.product h2 {
+.tile-caption {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem 0;
+}
+
+.tile-caption h2 {
+    font-family: "Alkatra", cursive;
+    font-weight: 400;
+    font-size: var(--shop-name-size);
+    line-height: 1.2;
+}
+
+.tile-caption h2 a {
+    text-decoration: none;
+}
+
+.tile-caption p {
+    font-size: var(--shop-price-size);
+}
+
+/* lifestyle photos: never taller than the screen, so you always see the whole thing */
+.shop-tile.big {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.big .tile-inside {
+    position: sticky; /* stays in view while the products beside it scroll */
+    top: 3vh;
+    width: min(94%, var(--lifestyle-size));
+    margin: 0 auto;
+}
+
+.big .tile-caption {
+    justify-content: center;
+    text-align: center;
+}
+
+/* color dots: Piti's eyes. the shapes are img/eye-flower.svg and img/eye-splat.svg */
+.eye {
+    display: inline-block;
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: none;
+    filter: drop-shadow(0 0 1px var(--ink)); /* so white still shows up on cream */
+}
+
+.eye > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-mask: url("img/eye-flower.svg") center / contain no-repeat;
+    mask: url("img/eye-flower.svg") center / contain no-repeat;
+}
+
+.eye.splat > span {
+    -webkit-mask-image: url("img/eye-splat.svg");
+    mask-image: url("img/eye-splat.svg");
+}
+
+.color-dots {
+    display: flex;
+    gap: 0.1rem;
+}
+
+.color-dots button {
+    padding: 0.2rem;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+
+.color-dots .eye {
+    display: block;
+}
+
+/* the color you're looking at */
+.color-dots button[aria-pressed="true"] {
+    border-color: var(--accent);
+}
+
+/*  item page ----------
+   photo fills the left side, top to bottom. details sit in the middle of the right */
+.item-page {
+    max-width: none;
+    padding: 0;
+}
+
+.item-page .cart-link {
+    position: absolute;
+    top: 4vh;
+    right: calc(3vw + 7.5vh + 2rem); /* left of the logo */
+    z-index: 5;
+    margin: 0;
+}
+
+.item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+}
+
+.item > .message {
+    grid-column: 1 / -1;
+}
+
+.item > .back {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 1.5rem;
+}
+
+/* arrow, photo, arrow. the photo's spot never changes size, so the arrows stay put */
+.item-gallery {
+    position: sticky; /* photo stays while the dropdowns open */
+    top: 0;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: auto minmax(0, 80dvh) auto;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.item-photo {
+    display: block;
+    width: 100%;
+    max-height: 100dvh;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+}
+
+.arrow {
+    width: 3.75rem;
+    padding: 0.5rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.arrow img {
+    display: block;
+    width: 100%;
+}
+
+/* little paper label on the bottom of the photo */
+.item-count {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    padding: 0.15rem 0.9rem;
+    font-family: "Alkatra", cursive;
+    font-size: 1.15rem;
+    background: var(--bg);
+    border-radius: 4px;
+}
+
+.item-info {
+    align-self: center;
+    width: 100%;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 14vh 3vw 8vh;
+    font-size: 1.2rem;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    font-family: "Alkatra", cursive;
+    font-size: 1.2rem;
+}
+
+.item-info h1 {
+    font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+}
+
+.page .item-price {
     font-size: 1.6rem;
+    color: var(--ink);
 }
 
-.product .price {
-    color: var(--ink);
-    font-weight: 600;
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin-top: 1.75rem;
+    border: 0;
+}
+
+.choices.size {
+    column-gap: 2.75rem;
+}
+
+.choices legend {
     margin-bottom: 0.5rem;
 }
 
-.options label {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 1rem;
+.choices label {
+    position: relative;
+    cursor: pointer;
 }
 
-.options select {
-    font: inherit;
-    color: inherit;
-    padding: 0.4rem 0.6rem;
-    background: transparent;
-    border: 1px solid var(--ink-soft);
-    border-radius: 4px;
+.choices label > span {
+    display: block;
+    padding-bottom: 0.25rem;
+    font-family: "Alkatra", cursive;
+    font-size: 1.6rem;
+    border-bottom: 3px solid transparent;
+}
+
+.choices .eye {
+    display: block;
+    width: 2.1rem;
+    height: 2.1rem;
+}
+
+.choices label:hover > span,
+.choices input:checked + span {
+    border-color: var(--accent);
+}
+
+.choices input:focus-visible + span {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.item-info .buy {
+    width: 100%;
+    margin: 2.25rem 0 1.75rem;
+    padding: 1rem;
+    font-size: 1.5rem;
+}
+
+.item-info .buy:disabled {
+    color: var(--bg);
+    background: var(--ink-soft);
+}
+
+/* details, size guide, shipping: click to unfold */
+.item-info summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    font-family: "Alkatra", cursive;
+    font-size: 1.5rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.item-info summary::-webkit-details-marker {
+    display: none;
+}
+
+.item-info summary::after {
+    content: "+";
+}
+
+.item-info details[open] summary::after {
+    content: "\2212";
+}
+
+.item-info details p {
+    padding: 0.25rem 2rem 1.25rem 0;
 }
 
 .buy,
@@ -425,6 +706,19 @@ body.menu-open {
     box-shadow: var(--photo-shadow);
 }
 
+/* little paper label on the video */
+.player span {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.25rem 0.9rem;
+    font-family: "Alkatra", cursive;
+    font-size: 1.1rem;
+    color: var(--ink);
+    background: var(--bg);
+    border-radius: 4px;
+}
+
 button.player:enabled {
     cursor: pointer;
 }
@@ -435,64 +729,239 @@ button.player:enabled {
     object-fit: cover;
 }
 
-.player span {
-    position: absolute;
-    left: 1.25rem;
-    bottom: 1.25rem;
-    padding: 0.35rem 1.1rem;
-    font-family: "Alkatra", cursive;
-    font-size: 1.25rem;
-    color: var(--ink);
-    background: var(--bg);
-    border-radius: 4px;
-}
-
 .video h2 {
     font-size: 1.8rem;
 }
 
-/*  events  */
-.events {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.events.past {
-    margin-top: 6rem;
+/*  events: wall of flyers ---------- */
+.events + .events {
+    margin-top: 7rem;
 }
 
 .events h2 {
-    font-size: 1.4rem;
-    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
 }
 
-.event {
+.events .message {
+    padding: 2rem 0;
+}
+
+.flyers {
     display: grid;
-    grid-template-columns: 11rem 1fr;
-    gap: 1.5rem;
-    padding: 1.75rem 0;
-    border-top: 1px solid rgba(46, 42, 38, 0.2);
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    align-items: end; /* flyers of different heights line up along the bottom */
+    gap: 4rem 3rem;
 }
 
-.event time {
-    font-family: "Alkatra", cursive;
-    font-size: 2.4rem;
-    line-height: 1.1;
-}
-
-.event time span {
+.flyer {
     display: block;
-    font-size: 1rem;
-    color: var(--ink-soft);
+    text-decoration: none;
+    transition: transform 0.25s ease;
 }
 
-.event h3 {
-    font-size: 1.6rem;
+/* taped up a little crooked, straightens when you hover */
+.flyer:nth-child(3n + 1) { transform: rotate(-1.5deg); }
+.flyer:nth-child(3n + 2) { transform: rotate(1deg); }
+.flyer:nth-child(3n)     { transform: rotate(-0.5deg); }
+
+.flyer:hover {
+    transform: rotate(0deg) scale(1.03);
 }
 
-.past .event time {
-    font-size: 1.6rem;
-    color: var(--ink-soft);
+.flyer img,
+.flyer video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.25rem;
+    border-radius: 4px;
+    box-shadow: var(--photo-shadow);
+}
+
+.flyer video {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.flyer h3 {
+    font-size: 1.5rem;
+}
+
+/*  event gallery: opens over the page ---------- */
+.gallery {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 3vh 5vw 10vh;
+    color: var(--ink);
+    background: var(--bg);
+    border: 0;
+    overflow-y: auto;
+}
+
+.gallery-close,
+.viewer button {
+    font-family: "Alkatra", cursive;
+    font-size: 1.25rem;
+    padding: 0.5rem 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+}
+
+.gallery-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 3fr;
+    align-items: start;
+    gap: 4vw;
+    max-width: 1500px;
+    margin: 3vh auto 0;
+}
+
+/* the flyer and details stay put while the photos scroll */
+.gallery-info {
+    position: sticky;
+    top: 0;
+}
+
+.gallery-info h2 {
+    font-size: 2rem;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.gallery-info a {
+    display: inline-block;
+    margin-top: 0.75rem;
+}
+
+.gallery-photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: dense; /* small photos fill the gaps around big ones */
+    gap: 1rem;
+}
+
+.gallery-photos.few {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.tile {
+    display: block;
+    width: 100%;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    animation: tile-in 0.6s ease backwards;
+    animation-delay: calc(var(--order) * 50ms);
+}
+
+@keyframes tile-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) rotate(2deg);
+    }
+}
+
+.tile img,
+.tile video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    transition: transform 0.25s ease;
+}
+
+.tile:hover img,
+.tile:hover video {
+    transform: rotate(-1deg) scale(1.02);
+}
+
+.gallery-photos .tile img,
+.gallery-photos .tile video {
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* small galleries are often more flyers, so don't crop them */
+.gallery-photos.few {
+    align-items: start;
+}
+
+.gallery-photos.few .tile img,
+.gallery-photos.few .tile video {
+    height: auto;
+    aspect-ratio: auto;
+}
+
+/* every so often, a big one */
+.gallery-photos:not(.few) .tile:nth-child(9n + 1),
+.gallery-photos:not(.few) .tile:nth-child(9n + 6) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* events with a flyer and no photos */
+.gallery.flyer-only .gallery-layout {
+    grid-template-columns: minmax(0, 460px);
+    justify-content: center;
+}
+
+.flyer-only .gallery-photos {
+    display: none;
+}
+
+/*  viewer: one photo, big ---------- */
+.viewer {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 2vh 3vw;
+    color: var(--ink);
+    background: var(--bg);
+    border: 0;
+}
+
+.viewer[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1.5vh;
+}
+
+.viewer-stage {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+}
+
+.viewer-stage img,
+.viewer-stage video {
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    width: auto;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: var(--photo-shadow);
+}
+
+.viewer-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.viewer-count {
+    min-width: 4rem;
+    text-align: center;
 }
 
 /*  contact (and the 404 page)  */
@@ -540,6 +1009,21 @@ button.player:enabled {
     --bgColor-badge: var(--bg);
 }
 
+/*  medium screens: item page stacks  */
+@media (max-width: 900px) {
+    .item {
+        grid-template-columns: 1fr;
+        padding-top: 110px; /* room for the logo */
+    }
+    .item-gallery {
+        position: relative;
+        height: auto;
+    }
+    .item-info {
+        padding: 2rem 6vw 5rem;
+    }
+}
+
 /*  small screens  */
 @media (max-width: 600px) {
     /* menu: full screen, over the page */
@@ -585,11 +1069,57 @@ button.player:enabled {
     .quote {
         max-width: 90vw;
     }
-    .page {
+    .page:not(.item-page) {
         padding-top: 120px;
     }
-    .event {
+    /* shop: two across */
+    :root {
+        --shop-columns: 2;
+        --shop-row-gap: 2rem;
+        --shop-name-size: 1.3rem;
+        --shop-price-size: 1.15rem;
+    }
+    .tile-caption {
+        flex-wrap: wrap;
+        padding: 0.7rem 0.8rem 0;
+        gap: 0.3rem;
+    }
+    .big .tile-inside {
+        position: static;
+    }
+    /* item page: arrows sit on the edges of the photo */
+    .item-gallery {
         grid-template-columns: 1fr;
-        gap: 0.5rem;
+    }
+    .arrow {
+        position: absolute;
+        top: calc(50% - 1.5rem);
+        width: 3rem;
+        background: var(--bg);
+        border-radius: 50%;
+    }
+    .arrow.left { left: 0.5rem; }
+    .arrow.right { right: 0.5rem; }
+    /* two flyers across, gallery stacked */
+    .flyers {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 1.25rem;
+    }
+    .flyer h3 {
+        font-size: 1.15rem;
+    }
+    .gallery-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .gallery-info {
+        position: static;
+    }
+    .gallery-photos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+    .viewer-controls {
+        gap: 1.25rem;
     }
 }

@@ -1,0 +1,574 @@
+{
+    "events": {
+        "chuy-bday-pop-up": [
+            {
+                "name": "chuy-bday-pop-up",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "erik-bday-pop-up": [
+            {
+                "name": "erik-bday-pop-up",
+                "width": 1440,
+                "height": 1440
+            }
+        ],
+        "first-friday": [
+            {
+                "name": "ff-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-5",
+                "video": true
+            },
+            {
+                "name": "ff-6",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-7",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-8",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-9",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-10",
+                "video": true
+            },
+            {
+                "name": "ff-11",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-12",
+                "video": true
+            },
+            {
+                "name": "ff-13",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-14",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-15",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-16",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-17",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-18",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ff-19",
+                "video": true
+            },
+            {
+                "name": "ff-20",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "first-friday",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "lmnl-shareholder": [
+            {
+                "name": "ls-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ls-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ls-3",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "shp-remodel": [
+            {
+                "name": "shp-remodel",
+                "video": true
+            }
+        ],
+        "skategoat": [
+            {
+                "name": "skategoat-1",
+                "width": 1236,
+                "height": 1600
+            },
+            {
+                "name": "skategoat",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "upcoming-markets": [
+            {
+                "name": "upcoming-markets-1",
+                "width": 1440,
+                "height": 1440
+            },
+            {
+                "name": "upcoming-markets-2",
+                "width": 1149,
+                "height": 1149
+            },
+            {
+                "name": "upcoming-markets",
+                "width": 1440,
+                "height": 1440
+            }
+        ]
+    },
+    "shop": {
+        "caravelle-deck": [
+            {
+                "name": "deck-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "deck-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "deck-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "deck-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "deck-5",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "deck-6",
+                "width": 1600,
+                "height": 1280
+            },
+            {
+                "name": "deck-7",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "deck-8",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "eott-tee": [
+            {
+                "name": "eott-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "eott-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "eott-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "eott-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "eott-5",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "eott-6",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "eott-7",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "eott-8",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "piti-hoodie": [
+            {
+                "name": "ph-blk-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-blk-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-blk-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-blk-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-blk-5",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-blk-6",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-5",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-6",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-7",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-8",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-9",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-10",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ph-grn-11",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "piti-tee": [
+            {
+                "name": "pt-blk-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "pt-blk-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "pt-blk-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "pt-blk-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "pt-blk-5",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "pt-blk-6",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "pt-blk-7",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "piti-tee-puff": [
+            {
+                "name": "ptp-brn-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-brn-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-brn-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-brn-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-brn-5",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-brn-6",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-brn-7",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-brn-8",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-brn-9",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-5",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-6",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-7",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-8",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-9",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "ptp-grn-10",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "uni-hoodie": [
+            {
+                "name": "black-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-crop-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-crop-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-crop-3",
+                "width": 1280,
+                "height": 1600
+            }
+        ],
+        "uni-tee": [
+            {
+                "name": "black-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-5",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-6",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-7",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "black-crop-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "white-1",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "white-2",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "white-3",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "white-4",
+                "width": 1280,
+                "height": 1600
+            },
+            {
+                "name": "white-crop-1",
+                "width": 1280,
+                "height": 1600
+            }
+        ]
+    }
+}

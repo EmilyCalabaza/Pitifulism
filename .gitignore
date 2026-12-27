@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+
+# full-size photos: too big for GitHub, keep a backup elsewhere
+originals/events/
+originals/shop/*/

@@ -19,10 +19,11 @@ All of the content is in `Website/data/`:
 | --- | --- |
 | `quotes.json` | home page quotes |
 | `photos.json` | home page photos (made by `npm run photos`; only edit the `alt` descriptions) |
-| `products.json` | the shop |
+| `products.json` | everything about each product |
+| `shop-grid.json` | the order of the shop, and its lifestyle photos |
 | `videos.json` | videos. `youtube` is the part after `v=` in a YouTube link |
 | `events.json` | events. Dates are `YYYY-MM-DD`, and events move to "past" by themselves |
-| `site.json` | email, Instagram name (no @), and the store key |
+| `site.json` | email, Instagram name (no @), shipping text, and the store key |
 
 `"draft": true` hides an item from the public. Drafts show on your own computer, or on
 the live site with `?drafts` on the end of the address (`/shop?drafts`). It's hidden,
@@ -30,20 +31,47 @@ not secret: don't put anything private in a draft.
 
 ### Add photos
 
-1. Put full-size photos in `originals/photos/` (product photos go in `originals/shop/`).
-2. Run `npm run photos`.
+1. Put full-size files in the right folder inside `originals/`:
+   - `photos/` for the home page
+   - `shop/PRODUCT-NAME/` for a product
+   - `events/EVENT-NAME/` for an event (`.mp4` clips under 25 MB work too)
+2. Run `npm run photos`. It makes small copies for the site and rebuilds `galleries.json`.
 3. For home page photos, fill in the empty `alt` descriptions in `photos.json`.
 
-Product photos come out as `/img/shop/NAME-800.webp`. Use that as the product's `image`.
+Full-size shop and event photos stay on your computer, not on GitHub, so keep a backup
+of `originals/` somewhere like Google Drive.
+
+Don't put full-size photos in `Website/`. Everything in there gets published, and
+Cloudflare refuses files over 25 MB.
+
+### Add an event
+
+1. Make its folder in `originals/events/`. Name the flyer the same as the folder, like
+   `first-friday/first-friday.jpg`. Everything else in the folder becomes the gallery.
+2. Run `npm run photos`.
+3. Copy an event in `events.json` and change the details. `folder` is the folder name.
+   - `endDate` is only for events longer than a day
+   - `flyer` is only for when the flyer isn't named after the folder
+
+Each gallery has its own link to share, like `/events#first-friday`.
 
 ### Add a product
 
-Copy a sample in `products.json`, then:
+Copy one in `products.json`, then:
 
-- give it an `id` that no other product has, and don't change it later
+- set `id` to something no other product has, and don't change it later
+- set `folder` to its folder name in `originals/shop/`
+- set `price` to a number, like `30`. `null` shows "$--" and can't be bought
 - leave `url` as it is. Snipcart reads that file to check prices at checkout
 - put choices in `customFields`, separated by `|`, or use `[]` if there are none
-- remove the `draft` line when it's ready
+- if it comes in colors, list them in `colors` and in the Color `customFields`, spelled the
+  same. `photos` is how that color's photo names start, so `ph-grn` uses `ph-grn-1`,
+  `ph-grn-2` and so on. `swatch` is the color of its dot
+- add its `id` to `shop-grid.json` where you want it. Give a spot a `photo` to make it a
+  lifestyle photo, and `"big": true` to make it 2 x 2. `"zoom": 1.08` crops in to hide faded corners
+
+Each item has its own link, like `/item#piti-hoodie/black`. To use hand-drawn gallery arrows,
+replace `img/arrow-left.svg` and `img/arrow-right.svg`.
 
 Stock is counted in the Snipcart dashboard, not here. When something runs out, add
 `"soldOut": true` so the shop says so.
@@ -67,6 +95,6 @@ has email on it, check that the MX and TXT records were copied over first.
 2. In Snipcart, set the default domain to the live site and connect a payment processor.
 3. Put the **public test** key in `site.json` as `snipcartKey`. Never put a secret key in this repo.
 4. Set shipping and taxes in Snipcart, and set stock for each product.
-5. Delete the sample products. Place a test order, including one with a size and one
+5. Make sure every product has a price. Place a test order, including one with a size and one
    for something out of stock.
 6. Swap in the public live key.

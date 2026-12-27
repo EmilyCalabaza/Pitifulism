@@ -1,0 +1,54 @@
+[
+    {
+        "item": "piti-hoodie"
+    },
+    {
+        "item": "piti-tee-puff"
+    },
+    {
+        "item": "piti-tee",
+        "photo": "pt-blk-7",
+        "big": true,
+        "zoom": 1.08
+    },
+    {
+        "item": "piti-tee"
+    },
+    {
+        "item": "uni-tee"
+    },
+    {
+        "item": "eott-tee",
+        "photo": "eott-4",
+        "big": true
+    },
+    {
+        "item": "uni-tee-crop"
+    },
+    {
+        "item": "uni-hoodie"
+    },
+    {
+        "item": "uni-hoodie-crop"
+    },
+    {
+        "item": "eott-tee"
+    },
+    {
+        "item": "caravelle-deck"
+    },
+    {
+        "item": "piti-tee-puff",
+        "photo": "ptp-brn-3",
+        "color": "brown",
+        "zoom": 1.08
+    },
+    {
+        "item": "eott-tee",
+        "photo": "eott-3"
+    },
+    {
+        "item": "caravelle-deck",
+        "photo": "deck-5"
+    }
+]

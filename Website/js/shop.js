@@ -1,70 +1,83 @@
-// shop: products come from data/products.json. cart, stock, checkout and orders
-// are handled by Snipcart, which turns on when site.json has a snipcartKey
-import { loadData, el, visible, message, fill } from "./shared.js";
+// shop: a wall of photos. each one goes to that item's page.
+// products live in data/products.json. their order, and which big lifestyle
+// photos go between them, is in data/shop-grid.json
+import { loadData, el, message, fill } from "./shared.js";
+import { loadProducts, priceText, colorsOf, photosOf, photoNamed, itemLink, eye } from "./products.js";
+import { startCart } from "./cart.js";
 
-const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+fill("shop", async () => {
+    const [products, grid, site] = await Promise.all([loadProducts(), loadData("shop-grid"), loadData("site")]);
+    startCart(site);
+    if (!products.length) return [message("nothing for sale right now")];
 
-fill("products", async () => {
-    const [products, site] = await Promise.all([loadData("products"), loadData("site")]);
-    const storeOpen = Boolean(site.snipcartKey);
-    if (storeOpen) startSnipcart(site.snipcartKey);
-
-    const items = visible(products);
-    if (!items.length) return [message("nothing for sale right now")];
-    return items.map((product) => productCard(product, storeOpen));
-});
-
-function productCard(product, storeOpen) {
-    const canBuy = storeOpen && !product.draft && !product.soldOut;
-    const button = el("button", { className: "buy", type: "button", disabled: !canBuy });
-
-    if (product.soldOut) button.textContent = "sold out";
-    else if (product.draft) button.textContent = "draft";
-    else if (!storeOpen) button.textContent = "not open yet";
-    else button.textContent = "add to cart";
-
-    const options = el("div", { className: "options" });
-
-    if (canBuy) {
-        button.classList.add("snipcart-add-item");
-        Object.assign(button.dataset, {
-            itemId: product.id,
-            itemName: product.name,
-            itemPrice: product.price,
-            itemUrl: product.url,
-            itemImage: product.image,
-            itemDescription: product.description,
-        });
+    const tiles = [];
+    for (const spot of grid) {
+        const product = products.find((p) => p.id === spot.item);
+        if (!product) continue; // hidden or removed
+        tiles.push(spot.photo ? lifestyleTile(product, spot) : productTile(product));
     }
 
-    // sizes, colors, etc. Snipcart reads them as data-item-custom1-name and so on
-    product.customFields.forEach((field, index) => {
-        const attribute = `data-item-custom${index + 1}`;
-        const choices = field.options.split("|");
-        const select = el("select", {}, ...choices.map((choice) => el("option", {}, choice)));
-        select.disabled = Boolean(product.soldOut);
+    // anything new that isn't in shop-grid.json yet goes at the end
+    const placed = new Set(grid.filter((spot) => !spot.photo).map((spot) => spot.item));
+    tiles.push(...products.filter((p) => !placed.has(p.id)).map(productTile));
+    return tiles;
+});
 
-        button.setAttribute(`${attribute}-name`, field.name);
-        button.setAttribute(`${attribute}-options`, field.options);
-        button.setAttribute(`${attribute}-value`, choices[0]);
-        select.addEventListener("change", () => {
-            button.setAttribute(`${attribute}-value`, select.value);
-        });
-        options.append(el("label", {}, field.name.toLowerCase(), select));
+function productTile(product) {
+    const colors = colorsOf(product);
+    const image = el("img", { loading: "lazy", sizes: "(max-width: 600px) 50vw, 25vw" });
+    const photoLink = el("a", { className: "tile-photo", tabIndex: -1 }, image);
+    const nameLink = el("a", {}, product.name);
+
+    function showColor(color) {
+        const { srcset, src, alt, width, height } = photosOf(product, color)[0];
+        Object.assign(image, { srcset, src, alt, width, height });
+        photoLink.href = nameLink.href = itemLink(product, color);
+    }
+    showColor(colors[0]);
+
+    const caption = captionFor(product, nameLink);
+    if (colors.length > 1) caption.append(colorPicker(product, colors, showColor));
+    return el("article", { className: "shop-tile" }, photoLink, caption);
+}
+
+function lifestyleTile(product, spot) {
+    const { srcset, src, alt, width, height } = photoNamed(product, spot.photo);
+    const link = itemLink(product, spot.color);
+    const image = el("img", {
+        loading: "lazy", sizes: "(max-width: 600px) 100vw, 45vw", srcset, src, alt, width, height,
     });
+    // "zoom" in shop-grid.json crops in, like 1.08 to hide faded corners
+    if (spot.zoom) image.style.scale = spot.zoom;
 
-    return el("article", { className: "product" },
-        el("img", { className: "photo", src: product.image, alt: product.imageAlt, loading: "lazy" }),
-        el("h2", {}, product.name),
-        el("p", { className: "price" }, dollars.format(product.price)),
-        el("p", {}, product.description),
-        options,
-        button,
+    return el("article", { className: spot.big ? "shop-tile big" : "shop-tile" },
+        el("div", { className: "tile-inside" },
+            el("a", { className: "tile-photo", href: link, tabIndex: -1 }, image),
+            captionFor(product, el("a", { href: link }, product.name)),
+        ),
     );
 }
 
-function startSnipcart(publicApiKey) {
-    window.SnipcartSettings = { publicApiKey, modalStyle: "side" };
-    document.body.append(el("script", { src: "js/snipcart-loader.js" }));
-    document.getElementById("cart").hidden = false;
+function captionFor(product, nameLink) {
+    return el("div", { className: "tile-caption" },
+        el("div", {},
+            el("h2", {}, nameLink),
+            el("p", {}, product.soldOut ? "sold out" : priceText(product)),
+        ),
+    );
+}
+
+// color dots, shaped like Piti's eyes. click one to see the item in that color
+function colorPicker(product, colors, onPick) {
+    const dots = colors.map((color, index) => {
+        const dot = el("button", { type: "button", title: color, ariaLabel: `${product.name} in ${color}` },
+            eye(product, color));
+        dot.setAttribute("aria-pressed", String(index === 0));
+        dot.addEventListener("click", () => {
+            dots.forEach((d) => d.setAttribute("aria-pressed", String(d === dot)));
+            onPick(color);
+        });
+        return dot;
+    });
+    return el("div", { className: "color-dots" }, ...dots);
 }
